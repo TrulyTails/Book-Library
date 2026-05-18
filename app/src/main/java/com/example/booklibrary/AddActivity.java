@@ -5,6 +5,7 @@ import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
+import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
@@ -19,6 +20,17 @@ public class AddActivity extends AppCompatActivity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+        ///  is there a better way to do this?
+        title_input = findViewById(R.id.title_input);
+        author_input = findViewById(R.id.author_input);
+        pages_input = findViewById(R.id.pages_input);
+
+        String title = title_input.getText().toString().trim();
+        String author = author_input.getText().toString().trim();
+        String pagesText = pages_input.getText().toString().trim();
+
+        /// end
+
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_add);
@@ -30,20 +42,33 @@ public class AddActivity extends AppCompatActivity {
         Toolbar myToolbar = (Toolbar) findViewById(R.id.my_toolbar);
         setSupportActionBar(myToolbar);
 
-        title_input = findViewById(R.id.title_input);
-        author_input = findViewById(R.id.author_input);
-        pages_input = findViewById(R.id.pages_input);
+
 
         addButton = findViewById(R.id.addButton);
        addButton.setOnClickListener(new View.OnClickListener() {
            @Override
            public void onClick(View v) {
+               // empty inputs
+           if(title.isEmpty() || author.isEmpty() || pagesText.isEmpty()){
+               Toast.makeText(AddActivity.this, "Please fill in all fields",
+                       Toast.LENGTH_SHORT).show();
 
-               MyDatabaseHelper myDB = new MyDatabaseHelper(AddActivity.this);
-               myDB.addBook(
-                       title_input.getText().toString().trim(),
-                       author_input.getText().toString().trim(),
-                       Integer.valueOf(pages_input.getText().toString().trim()));
+               return;
+           }
+            // if pages are not a number
+            try{
+                int pages = Integer.parseInt(pagesText);
+            } catch (NumberFormatException e){
+                Toast.makeText(AddActivity.this, "Pages must be a number",
+                        Toast.LENGTH_SHORT).show();
+                return;
+            }
+
+            MyDatabaseHelper myDB = new MyDatabaseHelper(AddActivity.this);
+            myDB.addBook(
+                    title_input.getText().toString().trim(),
+                    author_input.getText().toString().trim(),
+                    Integer.valueOf(pages_input.getText().toString().trim()));
 
                /** sends the user back to the home page when the add action.
                 oddly enough this somewhat "fixes" the crash, instead of crashing
