@@ -16,20 +16,16 @@ import androidx.core.view.WindowInsetsCompat;
 
 public class AddActivity extends AppCompatActivity {
     EditText title_input, author_input, pages_input;
-    Button addButton;
+    Button addButton, testButton;
 
     Intent MAIN_ACTIVITY = new Intent(AddActivity.this,MainActivity.class);
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
-
-
-
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
 
         setContentView(R.layout.activity_add);
-
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
             Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
@@ -82,6 +78,13 @@ public class AddActivity extends AppCompatActivity {
                finish();
            }
        });
+
+        testButton.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                Toast.makeText(AddActivity.this, "something", Toast.LENGTH_SHORT).show();
+            }
+        });
 
 
         if (getSupportActionBar() != null) {
