@@ -62,21 +62,19 @@ public class MyDatabaseHelper extends SQLiteOpenHelper {
 
 
     boolean addBook(String title, String author, int pages){
-    /*TODO #null handling
-       Currently null entries crash the app.
-        We should handle that to reprompt the user to enter the details
-     */
+
         // should handle if anything is null, or if pages are 0 or less
+        // this doesn't stop the app from crashing, see AddActivity onClick method.
+        // not actually sure if this helps at all other than an early return
         if(title == null || author == null || pages < 1) {
             Toast.makeText(context,"Please complete all fields",Toast.LENGTH_SHORT).show();
             return false;
-           // throw new RuntimeException();
 
-        } // does not work yet
+        }
+
 
         SQLiteDatabase db = this.getWritableDatabase();
         ContentValues cv = new ContentValues();
-
         cv.put(COL_TITLE, title);
         cv.put(COL_AUTHOR, author);
         cv.put(COL_PAGES, pages);
