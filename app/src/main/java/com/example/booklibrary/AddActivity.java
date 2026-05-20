@@ -18,11 +18,10 @@ public class AddActivity extends AppCompatActivity {
     EditText title_input, author_input, pages_input;
     Button addButton;
 
-    Intent MAIN_ACTIVITY = new Intent(AddActivity.this,MainActivity.class);
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
-
+        Intent MAIN_ACTIVITY = new Intent(AddActivity.this,MainActivity.class);
 
 
         super.onCreate(savedInstanceState);
