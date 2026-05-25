@@ -12,6 +12,8 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.BookLibrary">
 
+        <activity android:name=".TestActivity" android:exported="false" />
+
         <activity android:name=".AddActivity"
             android:label="Add Book"
             android:parentActivityName=".MainActivity" />

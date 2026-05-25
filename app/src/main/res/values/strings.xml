@@ -2,4 +2,6 @@
     <string name="app_name">Book Library</string>
     <string name="add_book_button">\"Add book\"</string>
     <string name="button">Button</string>
+    <string name="back">Back</string>
+    <string name="textview">TextView</string>
 </resources>

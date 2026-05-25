@@ -16,12 +16,13 @@ import androidx.core.view.WindowInsetsCompat;
 
 public class AddActivity extends AppCompatActivity {
     EditText title_input, author_input, pages_input;
-    Button addButton, testButton;
+    Button addButton;
 
-    Intent MAIN_ACTIVITY = new Intent(AddActivity.this,MainActivity.class);
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+        Intent MAIN_ACTIVITY = new Intent(AddActivity.this,MainActivity.class);
+
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
 
@@ -44,6 +45,7 @@ public class AddActivity extends AppCompatActivity {
 
 
         addButton = findViewById(R.id.addButton);
+
         addButton.setOnClickListener(new View.OnClickListener() {
            @Override
            public void onClick(View v) {
@@ -79,12 +81,7 @@ public class AddActivity extends AppCompatActivity {
            }
        });
 
-        testButton.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                Toast.makeText(AddActivity.this, "something", Toast.LENGTH_SHORT).show();
-            }
-        });
+
 
 
         if (getSupportActionBar() != null) {
